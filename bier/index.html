@@ -194,16 +194,30 @@ $('perlen').innerHTML = [[4,40,9,9],[8,74,6,12],[2.5,96,12,8],[6.5,60,7,11],[9,8
   .map(([x, y, g, t], i) => `<i style="left:${x}%;top:${y}%;width:${g}px;height:${g}px;animation-duration:${t}s;animation-delay:-${i * 1.3}s"></i>`).join('');
 
 /* Als App speichern: echter Installationsdialog, wo es ihn gibt, sonst kurze Anleitung */
-const vollbild = matchMedia('(display-mode: fullscreen)').matches;
-const alsApp = vollbild || matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const modus = (m) => matchMedia('(display-mode: ' + m + ')').matches;
+const vollbild = modus('fullscreen');
+/* Läuft die Seite gerade als App? Anzeigemodus, Startadresse vom Startbildschirm oder schlicht: keine Browserleiste da */
+const alsApp = vollbild || modus('standalone') || modus('minimal-ui') || !!navigator.standalone
+  || new URLSearchParams(location.search).has('app')
+  || (navigator.maxTouchPoints > 0 && screen.height - innerHeight < 40);
+/* Im Browser: Knopf auch weg, wenn die App auf diesem Handy schon installiert ist */
+const TAGE = 14 * 864e5;
+const merke = (an) => { try { an ? localStorage.setItem('bier-app', Date.now()) : localStorage.removeItem('bier-app'); } catch {} };
+const gemerkt = () => { try { return Date.now() - localStorage.getItem('bier-app') < TAGE; } catch { return false; } };
+const knopf = (da) => { $('laden').hidden = !da; };
+let einladung = null;
+if (alsApp) merke(true);
+knopf(!alsApp && !gemerkt());
+if (!alsApp) {
+  navigator.getInstalledRelatedApps?.().then((a) => { if (a.length) { merke(true); knopf(false); } }).catch(() => {});
+  /* Der Browser bietet das Installieren an, also ist sie (nicht mehr) installiert */
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); einladung = e; merke(false); knopf(true); });
+  addEventListener('appinstalled', () => { merke(true); knopf(false); });
+}
 /* Bereits installierte Fassung ohne Vollbild: beim ersten Tippen die Navigationsleiste ausblenden */
 if (alsApp && !vollbild && document.fullscreenEnabled) addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
 }, true);
-let einladung = null;
-$('laden').hidden = !!alsApp;
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); einladung = e; });
-addEventListener('appinstalled', () => { $('laden').hidden = true; });
 $('laden').onclick = async () => {
   if (einladung) { einladung.prompt(); await einladung.userChoice; einladung = null; return; }
   const ua = navigator.userAgent;

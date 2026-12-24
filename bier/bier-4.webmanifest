@@ -4,7 +4,7 @@
   "short_name": "Bier nach 4",
   "description": "Irgendwo auf der Welt ist es gerade nach vier. Die App sagt dir, wo.",
   "lang": "de",
-  "start_url": "./",
+  "start_url": "./?app=1",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
@@ -31,5 +31,11 @@
   "display_override": [
     "fullscreen",
     "standalone"
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://girigo26.github.io/Lotte-Nele/bier/bier-4.webmanifest"
+    }
   ]
 }
