@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Kein Bier vor Vier",
+  "short_name": "Bier nach 4",
+  "description": "Irgendwo auf der Welt ist es gerade nach vier. Die App sagt dir, wo.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5fb9e6",
+  "theme_color": "#5fb9e6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

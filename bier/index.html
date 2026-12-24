@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kein Bier vor Vier</title>
+<meta name="description" content="Irgendwo auf der Welt ist es gerade nach vier. Die App sagt dir, wo.">
+<meta name="theme-color" content="#5fb9e6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bier nach 4">
+<meta property="og:title" content="Kein Bier vor Vier">
+<meta property="og:description" content="Irgendwo auf der Welt ist es gerade nach vier.">
+<meta property="og:image" content="icon-512.png">
+<style>
+@font-face{font-family:Shrikhand;src:url(shrikhand-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BB-02BC,U+1E00-1EFF;font-display:block}
+@font-face{font-family:Shrikhand;src:url(shrikhand-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026;font-display:block}
+@font-face{font-family:"Sofia Sans";font-weight:700;src:url(sofia-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BC,U+1E00-1EFF;font-display:block}
+@font-face{font-family:"Sofia Sans";font-weight:700;src:url(sofia-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026;font-display:block}
+:root{
+  --oben:env(safe-area-inset-top,0px); --unten:env(safe-area-inset-bottom,0px);
+  /* eine Entwurfs-Einheit: der Entwurf ist 390 breit und braucht 772 in der Höhe */
+  --s:min(100vw / 390, (100dvh - var(--oben) - var(--unten)) / 772);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#5fb9e6;color:#2b1405;font-family:"Sofia Sans",system-ui,sans-serif;font-weight:700;user-select:none;-webkit-user-select:none}
+#himmel{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#5fb9e6,#b5e2f4)}
+#bier{position:absolute;inset:0 0 -10% 0;top:var(--pegel,60%);transition:top 1.2s ease-in-out;background:linear-gradient(#ffcb45,#f9ac22 40%,#ee8d12)}
+#bier i{position:absolute;border-radius:50%;background:rgba(255,248,226,.62);animation:steigen linear infinite}
+#schaum{position:absolute;left:-40px;right:-40px;top:var(--pegel,60%);height:calc(var(--s)*130);margin-top:calc(var(--s)*-58);transition:top 1.2s ease-in-out;background:repeat-x 0 0/auto 100%;animation:schwappen 7s ease-in-out infinite}
+main{position:fixed;inset:0;margin:auto;width:calc(var(--s)*342);padding:calc(var(--oben) + var(--s)*14) 0 calc(var(--unten) + var(--s)*20);display:flex;flex-direction:column;align-items:center;text-align:center}
+#korken{position:relative;flex:none;width:calc(var(--s)*200);height:calc(var(--s)*200)}
+#korken svg{position:absolute;inset:0;width:100%;height:100%}
+#korken div{position:absolute;left:9.5%;top:7.5%;width:81%;height:81%;border-radius:50%;overflow:hidden;background:#000}
+#korken img{position:absolute;left:16.7%;top:6.2%;width:66.7%;height:auto}
+p{font-size:calc(var(--s)*22);line-height:1.27}
+#kopf{margin-top:calc(var(--s)*8)}
+h1{width:100%;min-height:calc(var(--s)*88);display:flex;align-items:center;justify-content:center;font:400 calc(var(--s)*var(--g,76))/1 Shrikhand,Georgia,serif;text-wrap:balance}
+#mitte{margin-top:calc(var(--s)*6)}
+#zeit{font:400 calc(var(--s)*88)/1.07 Shrikhand,Georgia,serif}
+#rest{font-size:calc(var(--s)*19);margin-top:calc(var(--s)*2)}
+#daheim{font-size:calc(var(--s)*17);margin-top:calc(var(--s)*2)}
+nav{margin-top:auto;width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#prost{width:100%;height:calc(var(--s)*68);border-radius:calc(var(--s)*34);background:#2b1405;color:#fff;font:400 calc(var(--s)*30)/1 Shrikhand,Georgia,serif;transition:transform .12s}
+#prost:active{transform:scale(.97)}
+.reihe{display:flex;justify-content:center;gap:calc(var(--s)*10);margin-top:calc(var(--s)*4)}
+.reihe button{min-height:44px;padding:0 calc(var(--s)*10);font-size:max(15px,calc(var(--s)*18));display:flex;align-items:center;gap:8px;white-space:nowrap}
+.reihe svg{width:1.2em;height:1.2em;flex:none}
+[hidden]{display:none!important}
+.hopp #stadt span{animation:hopp .5s ease-out}
+.hopp #bier i{animation-duration:1.6s!important}
+dialog{margin:auto;width:min(340px,calc(100vw - 32px));border:0;border-radius:26px;padding:26px 24px 20px;background:#fff;color:#2b1405;font-size:18px;user-select:text}
+dialog::backdrop{background:rgba(43,20,5,.55)}
+dialog h2{font:400 28px/1.1 Shrikhand,Georgia,serif;margin-bottom:14px}
+dialog ol{padding-left:1.2em;line-height:1.4;display:grid;gap:8px}
+dialog button{margin-top:18px;width:100%;height:52px;border-radius:26px;background:#2b1405;color:#fff}
+@keyframes steigen{to{transform:translateY(-90vh)}}
+@keyframes schwappen{50%{transform:translateX(-18px)}}
+@keyframes hopp{0%{transform:scale(.7) rotate(-6deg)}60%{transform:scale(1.08) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="himmel" aria-hidden="true"><div id="bier"></div><div id="schaum"></div></div>
+<main>
+  <div id="korken">
+    <svg aria-hidden="true" viewBox="0 0 200 200">
+      <g transform="translate(0 6)" stroke="#a87f00"><circle cx="100" cy="96" r="84" fill="#a87f00" stroke-width="20" stroke-linecap="round" stroke-dasharray="0 21.991"/></g>
+      <circle cx="100" cy="96" r="84" fill="#ffe900" stroke="#ffe900" stroke-width="20" stroke-linecap="round" stroke-dasharray="0 21.991"/><circle cx="100" cy="96" r="86" fill="#ffe900"/>
+    </svg>
+    <div><img src="logo.png" width="558" height="640" alt="Jörgen Bräu"></div>
+  </div>
+  <p id="kopf">Kein Bier vor vier? In</p>
+  <h1 id="stadt" aria-live="polite"><span></span></h1>
+  <p id="mitte">ist es schon</p>
+  <p id="zeit"></p>
+  <p id="rest"></p>
+  <p id="daheim"></p>
+  <nav>
+    <button id="prost" type="button">Prost!</button>
+    <div class="reihe">
+      <button id="weiter" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3v5h-5"/></svg>Andere Stadt</button>
+      <button id="laden" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Als App</button>
+    </div>
+  </nav>
+</main>
+<dialog id="hilfe" aria-labelledby="hilfe-titel">
+  <h2 id="hilfe-titel">Als App speichern</h2>
+  <ol id="schritte"></ol>
+  <button type="button" id="zu">Alles klar</button>
+</dialog>
+
+<script src="staedte.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const wurzel = document.documentElement, koerper = document.body;
+
+/* Uhrzeit je Zone. Die Formatierer werden einmal gebaut; Zonen, die ein altes Handy nicht kennt, fallen raus. */
+const format = (tz) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...(tz && { timeZone: tz }) });
+const uhr = (f, d) => { const [h, m] = f.format(d).split(':'); return { h: +h, m: +m, s: h + ':' + m }; };
+const orte = STAEDTE.flatMap(([name, tz, spruch]) => { try { return [{ name, spruch, f: format(tz) }]; } catch { return []; } });
+const hierF = format();
+
+/* Zum Ausprobieren: ?zeit=2026-06-21T12:30Z */
+const test = Date.parse(new URLSearchParams(location.search).get('zeit') || '');
+const versatz = isNaN(test) ? 0 : test - Date.now();
+
+let gewaehlt = null, prostBis = 0, offen = [], jetztOrt = null;
+const setze = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const groesse = (t) => Math.min(/[ -]/.test(t) ? 76 : 88, Math.floor(342 / (0.6 * Math.max(...t.split(/[ -]/).map((w) => w.length)))));
+
+function male() {
+  const d = new Date(Date.now() + versatz);
+  offen = orte.map((o) => ({ ...o, u: uhr(o.f, d) })).filter((o) => o.u.h === 16);
+  const o = offen.find((x) => x.name === gewaehlt) || offen[0];
+  if (!o) return;
+  jetztOrt = o;
+  const prost = Date.now() < prostBis, titel = prost ? o.spruch : o.name, min = 60 - o.u.m, hier = uhr(hierF, d);
+  koerper.classList.toggle('hopp', prost);
+  setze($('stadt').firstElementChild, titel);
+  $('stadt').style.setProperty('--g', groesse(titel));
+  setze($('kopf'), prost ? 'In ' + o.name + ' sagt man jetzt' : 'Kein Bier vor vier? In');
+  setze($('mitte'), prost ? 'um genau' : 'ist es schon');
+  setze($('zeit'), o.u.s);
+  setze($('rest'), 'Noch ' + min + (min === 1 ? ' Minute' : ' Minuten') + ', dann nächste Stadt');
+  setze($('daheim'), hier.h < 16 ? 'Bei dir ist es erst ' + hier.s + ' Uhr. Zählt nicht.' : 'Bei dir ist es ' + hier.s + ' Uhr. Passt auch.');
+  wurzel.style.setProperty('--pegel', (35 + o.u.m / 60 * 37).toFixed(1) + '%');
+}
+
+$('prost').onclick = () => { prostBis = Date.now() + 2800; navigator.vibrate?.(60); male(); setTimeout(male, 2850); };
+$('weiter').onclick = () => { prostBis = 0; const i = offen.findIndex((x) => x.name === jetztOrt?.name); if (offen.length) gewaehlt = offen[(i + 1) % offen.length].name; male(); };
+
+/* Schaumkrone als nahtlose Kachel */
+const kreise = [[14,46,30],[64,38,35],[122,46,31],[176,36,36],[236,45,32],[292,37,35],[350,46,31],[408,38,35],[444,46,30],[-22,38,35]];
+const nasen = [[34,30,50],[116,38,34],[206,26,58],[286,42,32],[362,28,48]];
+const nase = (plus) => nasen.map(([x, w, h]) => `<rect x="${x}" y="60" width="${w}" height="${h + plus}" rx="${w / 2}"/>`).join('');
+$('schaum').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 130" width="430" height="130"><g fill="#f3d08a"><rect y="62" width="430" height="24"/>${nase(8)}</g><g fill="#fff"><rect y="44" width="430" height="36"/>${kreise.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}${nase(0)}</g></svg>`)}")`;
+
+/* Bläschen */
+$('bier').innerHTML = [[8,40,9,9],[19,24,6,12],[29,56,12,8],[38,33,7,11],[50,48,10,10],[60,20,5,13],[69,61,13,8],[78,37,8,11],[87,52,10,9],[93,27,6,12],[13,64,8,10],[56,67,7,12]]
+  .map(([x, y, g, t], i) => `<i style="left:${x}%;top:${y}%;width:${g}px;height:${g}px;animation-duration:${t}s;animation-delay:-${i * 1.3}s"></i>`).join('');
+
+/* Als App speichern: echter Installationsdialog, wo es ihn gibt, sonst kurze Anleitung */
+const alsApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let einladung = null;
+$('laden').hidden = !!alsApp;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); einladung = e; });
+addEventListener('appinstalled', () => { $('laden').hidden = true; });
+$('laden').onclick = async () => {
+  if (einladung) { einladung.prompt(); await einladung.userChoice; einladung = null; return; }
+  const ua = navigator.userAgent;
+  const apple = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  const schritte = apple ? ['Unten auf „Teilen“ tippen', '„Zum Home-Bildschirm“ wählen', '„Hinzufügen“ tippen']
+    : /SamsungBrowser/.test(ua) ? ['Unten rechts das Menü mit den drei Strichen öffnen', '„Seite hinzufügen zu“ tippen', '„Startbildschirm“ und dann „Hinzufügen“ wählen']
+    : ['Im Browser-Menü die drei Punkte öffnen', '„Zum Startbildschirm“ tippen', '„Installieren“ wählen'];
+  $('schritte').innerHTML = schritte.map((t) => `<li>${t}</li>`).join('');
+  $('hilfe').showModal();
+};
+$('zu').onclick = () => $('hilfe').close();
+
+male();
+setInterval(male, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) male(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
