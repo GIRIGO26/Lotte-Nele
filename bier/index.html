@@ -6,7 +6,7 @@
 <title>Kein Bier vor Vier</title>
 <meta name="description" content="Irgendwo auf der Welt ist es gerade nach vier. Die App sagt dir, wo.">
 <meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="bier-4.webmanifest">
 <link rel="icon" href="hopfen-192.png">
 <link rel="apple-touch-icon" href="hopfen-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,13 +33,13 @@ body{background:#000;color:#fff;font:500 16px/1.3 Franklin,system-ui,sans-serif;
 #glas{position:fixed;inset:0;overflow:hidden}
 #glas i{position:absolute;border-radius:50%;background:#fff;opacity:.2;animation:steigen linear infinite}
 /* Das Bier läuft nur beim Prost ein, bis knapp unters Logo */
-#bier{position:absolute;inset:0;top:calc(var(--oben) + var(--s)*306);background:linear-gradient(#f0a81f,#c96c0c);transform:translateY(calc(100% + var(--s)*140));transition:transform .9s cubic-bezier(.5,0,.8,.4)}
+#bier{position:absolute;inset:0;top:calc(var(--oben) + var(--s)*306);background:linear-gradient(#f0a81f,#c96c0c);transform:translateY(calc(100% + var(--s)*140));transition:transform .6s cubic-bezier(.5,0,.9,.6)}
 #schaum{position:absolute;left:-40px;right:-40px;bottom:100%;height:calc(var(--s)*130);margin-bottom:calc(var(--s)*-72);background:repeat-x 0 0/auto 100%;animation:schwappen 5s ease-in-out infinite}
 main{position:fixed;inset:0;margin:auto;width:calc(var(--s)*342);padding:calc(var(--oben) + var(--s)*22) 0 calc(var(--unten) + var(--s)*18);display:flex;flex-direction:column;align-items:center;text-align:center}
 #logo{flex:none;display:block;width:calc(var(--s)*192);height:auto}
 p{font-size:calc(var(--s)*20)}
 #kopf{margin-top:calc(var(--s)*33)}
-h1{width:100%;height:calc(var(--s)*122);display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*var(--g,60));font-weight:800;line-height:.98;letter-spacing:.01em;text-transform:uppercase;hyphens:manual}
+h1{width:100%;height:calc(var(--s)*126);display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*var(--g,60));font-weight:800;line-height:.98;letter-spacing:.01em;text-transform:uppercase;hyphens:manual}
 h1 span{display:block;padding-block:.06em;background:url(kreide.jpg) center/calc(var(--s)*300);-webkit-background-clip:text;background-clip:text;color:transparent}
 #uhr{position:relative;flex:none;width:calc(var(--s)*272);height:calc(var(--s)*108);margin-top:calc(var(--s)*10);display:flex;align-items:center;justify-content:center}
 #uhr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -56,11 +56,24 @@ button:focus-visible{outline:3px solid var(--halo);outline-offset:3px}
 .reihe button{min-height:44px;padding:0 calc(var(--s)*10);font-size:max(15px,calc(var(--s)*17));display:flex;align-items:center;gap:8px;white-space:nowrap}
 .reihe svg{width:1.2em;height:1.2em;flex:none}
 [hidden]{display:none!important}
-#kopf,#mitte,#zeit,#rest,#daheim,.reihe{transition:color .25s .2s}
-.prost #bier{transform:none;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
-.prost :is(#kopf,#mitte,#zeit,#rest,#daheim,.reihe){color:#000}
-.prost h1 span{background:none;color:#000;animation:hopp .5s ease-out}
-.prost #ring{stroke:#000}.prost #spur{stroke:rgba(0,0,0,.2)}
+/* Ablauf beim Prost: Text weg (.leer), Bier läuft ein (.voll), Text in Schwarz wieder da (.dunkel).
+   So steht nie Schrift auf dem falschen Grund. */
+.text{transition:opacity .22s}
+.leer .text{opacity:0;transition:opacity .1s}
+.voll #bier{transform:none;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.dunkel .text{color:#000!important}
+.dunkel h1 span{background:none;color:#000;animation:hopp .5s ease-out}
+.dunkel #ring{stroke:#000}.dunkel #spur{stroke:rgba(0,0,0,.2)}
+/* Handy quer im Browser: Logo und Knöpfe links, Stadt und Uhr rechts */
+@media (orientation:landscape) and (max-height:560px){
+  :root{--s:min(100vw / 800, (100dvh - var(--oben) - var(--unten)) / 404)}
+  main{width:calc(var(--s)*730);padding:0 0 0 calc(var(--s)*388);justify-content:center}
+  #logo{position:absolute;left:calc(var(--s)*75);top:calc(var(--oben) + var(--s)*22);transition:opacity .2s}.voll #logo{opacity:0}
+  nav{position:absolute;left:0;bottom:calc(var(--unten) + var(--s)*14);width:calc(var(--s)*342)}
+  .reihe button{min-height:40px}
+  #kopf{margin-top:0}
+  #bier{top:calc(var(--s)*-60)}
+}
 dialog{margin:auto;width:min(340px,calc(100vw - 32px));border:0;border-radius:22px;padding:26px 24px 20px;background:#fff;color:#000;font-size:17px;user-select:text}
 dialog::backdrop{background:rgba(0,0,0,.75)}
 dialog h2{font-size:23px;font-weight:800;line-height:1.15;margin-bottom:14px}
@@ -68,7 +81,7 @@ dialog ol{padding-left:1.2em;line-height:1.4;display:grid;gap:8px}
 dialog button{margin-top:18px;width:100%;height:52px;border-radius:26px;background:#000;color:#fff}
 /* Start: erst steht der Hopfen da wie auf dem Startbildschirm, dann kommt der Rest dazu */
 #logo{animation:auf .5s ease-out}
-main>:not(#logo),#perlen{animation:auf .6s .25s ease-out backwards}
+#perlen,#glas,nav{animation:auf .6s .2s ease-out backwards}
 @keyframes auf{from{opacity:0}}
 @keyframes steigen{to{transform:translateY(-100vh)}}
 @keyframes schwappen{50%{transform:translateX(-18px)}}
@@ -80,18 +93,18 @@ main>:not(#logo),#perlen{animation:auf .6s .25s ease-out backwards}
 <div id="glas" aria-hidden="true"><div id="perlen"></div><div id="bier"><div id="schaum"></div></div></div>
 <main>
   <img id="logo" src="logo.png" width="558" height="640" alt="Jörgen Bräu">
-  <p id="kopf">Kein Bier vor vier? In</p>
-  <h1 id="stadt" aria-live="polite"><span></span></h1>
-  <p id="mitte">ist es schon</p>
-  <div id="uhr">
+  <p id="kopf" class="text">Kein Bier vor vier? In</p>
+  <h1 id="stadt" class="text" aria-live="polite"><span></span></h1>
+  <p id="mitte" class="text">ist es schon</p>
+  <div id="uhr" class="text">
     <svg aria-hidden="true" viewBox="0 0 272 108" fill="none" stroke-width="8"><ellipse id="spur" cx="136" cy="54" rx="132" ry="50" stroke="#2c2c2c"/><path id="ring" d="M136 4A132 50 0 0 0 136 104A132 50 0 0 0 136 4" pathLength="60"/></svg>
     <p id="zeit"></p>
   </div>
-  <p id="rest"></p>
-  <p id="daheim"></p>
+  <p id="rest" class="text"></p>
+  <p id="daheim" class="text"></p>
   <nav>
     <button id="prost" type="button">Prost!</button>
-    <div class="reihe">
+    <div class="reihe text">
       <button id="weiter" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3v5h-5"/></svg>Andere Stadt</button>
       <button id="laden" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Als App</button>
     </div>
@@ -119,13 +132,13 @@ const hierF = format();
 const test = Date.parse(new URLSearchParams(location.search).get('zeit') || '');
 const versatz = isNaN(test) ? 0 : test - Date.now();
 
-let gewaehlt = null, prostBis = 0, offen = [], jetztOrt = null;
+let gewaehlt = null, prost = false, uhren = [], offen = [], jetztOrt = null;
 const setze = (el, t) => { if (el.textContent !== t) el.textContent = t; };
 const stift = document.createElement('canvas').getContext('2d');
 /* größte Schrift, bei der jedes Wort in die Breite passt; einzeilig, wenn das genauso groß geht */
 const groesse = (t) => {
   t = t.toUpperCase(); stift.font = '800 100px Franklin, sans-serif';
-  const breite = (x) => stift.measureText(x).width * 1.03 / 100;
+  const breite = (x) => stift.measureText(x).width * 1.05 / 100;
   const teile = t.split(/[ \-]|\u00ad/), lang = Math.max(...teile.map(breite));
   const ganz = breite(t.replace(/\u00ad/g, ''));
   return Math.floor(Math.max(Math.min(76, 338 / ganz), teile.length > 1 ? Math.min(teile.length > 2 ? 40 : 60, 338 / (lang + (t.includes('\u00ad') ? .35 : 0))) : 0));
@@ -137,8 +150,7 @@ function male() {
   const o = offen.find((x) => x.name === gewaehlt) || offen[0];
   if (!o) return;
   jetztOrt = o;
-  const prost = Date.now() < prostBis, titel = prost ? o.spruch : o.name, min = 60 - o.u.m, hier = uhr(hierF, d);
-  koerper.classList.toggle('prost', prost);
+  const titel = prost ? o.spruch : o.name, min = 60 - o.u.m, hier = uhr(hierF, d);
   setze($('stadt').firstElementChild, titel);
   $('stadt').style.setProperty('--g', groesse(titel));
   setze($('kopf'), prost ? 'In ' + o.name.replace('\u00ad', '') + ' sagt man jetzt' : 'Kein Bier vor vier? In');
@@ -149,8 +161,27 @@ function male() {
   $('ring').setAttribute('stroke-dasharray', min + ' 60');
 }
 
-$('prost').onclick = () => { prostBis = Date.now() + 3200; navigator.vibrate?.(60); male(); setTimeout(male, 3250); };
-$('weiter').onclick = () => { prostBis = 0; const i = offen.findIndex((x) => x.name === jetztOrt?.name); if (offen.length) gewaehlt = offen[(i + 1) % offen.length].name; male(); };
+const nach = (ms, f) => uhren.push(setTimeout(f, ms));
+const klasse = (k, an) => koerper.classList.toggle(k, an);
+function einschenken() {
+  uhren.forEach(clearTimeout); uhren = [];
+  navigator.vibrate?.(60);
+  klasse('leer', true); klasse('voll', true);
+  nach(430, () => { prost = true; klasse('dunkel', true); klasse('leer', false); male(); });
+  nach(3400, austrinken);
+}
+function austrinken() {
+  uhren.forEach(clearTimeout); uhren = [];
+  klasse('leer', true);
+  nach(110, () => klasse('voll', false));
+  nach(680, () => { prost = false; klasse('dunkel', false); klasse('leer', false); male(); });
+}
+$('prost').onclick = einschenken;
+$('weiter').onclick = () => {
+  const i = offen.findIndex((x) => x.name === jetztOrt?.name);
+  if (offen.length) gewaehlt = offen[(i + 1) % offen.length].name;
+  if (koerper.classList.contains('voll')) austrinken(); else male();
+};
 
 /* Schaumkrone als nahtlose Kachel */
 const kreise = [[14,46,30],[64,38,35],[122,46,31],[176,36,36],[236,45,32],[292,37,35],[350,46,31],[408,38,35],[444,46,30],[-22,38,35]];
