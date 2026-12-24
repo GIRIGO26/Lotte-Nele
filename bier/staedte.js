@@ -1,63 +1,31 @@
 // Stadt, Zeitzone, Trinkspruch. Reihenfolge = Vorrang, die bekanntesten zuerst.
-const STAEDTE = [
-['New York','America/New_York','Cheers!'],
-['Rio de Janeiro','America/Sao_Paulo','Saúde!'],
-['London','Europe/London','Cheers!'],
-['Tokio','Asia/Tokyo','Kanpai!'],
-['Sydney','Australia/Sydney','Cheers!'],
-['Los Angeles','America/Los_Angeles','Cheers!'],
-['Honolulu','Pacific/Honolulu','Okole maluna!'],
-['Chicago','America/Chicago','Cheers!'],
-['Denver','America/Denver','Cheers!'],
-['Dubai','Asia/Dubai','Cheers!'],
-['Bangkok','Asia/Bangkok','Chon gaew!'],
-['Singapur','Asia/Singapore','Yam seng!'],
-['Istanbul','Europe/Istanbul','Şerefe!'],
-['Kapstadt','Africa/Johannesburg','Cheers!'],
-['München','Europe/Berlin','Prost!'],
-['Auckland','Pacific/Auckland','Cheers!'],
-['Anchorage','America/Anchorage','Cheers!'],
-['Mumbai','Asia/Kolkata','Cheers!'],
-['Kathmandu','Asia/Kathmandu','Cheers!'],
-['San Francisco','America/Los_Angeles','Cheers!'],
-['Las Vegas','America/Los_Angeles','Cheers!'],
-['Vancouver','America/Vancouver','Cheers!'],
-['Toronto','America/Toronto','Cheers!'],
-['Lima','America/Lima','¡Salud!'],
-['Bogotá','America/Bogota','¡Salud!'],
-['Mexiko-Stadt','America/Mexico_City','¡Salud!'],
-['Buenos Aires','America/Argentina/Buenos_Aires','¡Salud!'],
-['Santiago','America/Santiago','¡Salud!'],
-['Halifax','America/Halifax','Cheers!'],
-['San Juan','America/Puerto_Rico','¡Salud!'],
-['Dublin','Europe/Dublin','Sláinte!'],
-['Lissabon','Europe/Lisbon','Saúde!'],
-['Reykjavík','Atlantic/Reykjavik','Skál!'],
-['Paris','Europe/Paris','Santé!'],
-['Rom','Europe/Rome','Salute!'],
-['Prag','Europe/Prague','Na zdraví!'],
-['Kopenhagen','Europe/Copenhagen','Skål!'],
-['Athen','Europe/Athens','Jamas!'],
-['Helsinki','Europe/Helsinki','Kippis!'],
-['Nairobi','Africa/Nairobi','Maisha marefu!'],
-['Almaty','Asia/Almaty','Densaulyq üshin!'],
-['Hanoi','Asia/Ho_Chi_Minh','Dô!'],
-['Hongkong','Asia/Hong_Kong','Gon bui!'],
-['Peking','Asia/Shanghai','Ganbei!'],
-['Perth','Australia/Perth','Cheers!'],
-['Seoul','Asia/Seoul','Geonbae!'],
-['Adelaide','Australia/Adelaide','Cheers!'],
-['Brisbane','Australia/Brisbane','Cheers!'],
-['Melbourne','Australia/Melbourne','Cheers!'],
-['Rangun','Asia/Yangon','Cheers!'],
-['Bischkek','Asia/Bishkek','Den sooluk üchün!'],
-['Nouméa','Pacific/Noumea','Santé!'],
-['Suva','Pacific/Fiji','Bula!'],
-['Nukuʻalofa','Pacific/Tongatapu','ʻOfa atu!'],
-['Pago Pago','Pacific/Pago_Pago','Manuia!'],
-['Ponta Delgada','Atlantic/Azores','Saúde!'],
-['Praia','Atlantic/Cape_Verde','Saúde!'],
-['Nuuk','America/Nuuk','Kasuutta!'],
-['Fernando de\u00a0Noronha','America/Noronha','Saúde!'],
-['Adak','America/Adak','Cheers!']
-];
+// \u00ad = erlaubte Trennstelle, \u00a0 = nicht trennen.
+const STAEDTE = (() => {
+  const D = 'Europe/Berlin', NY = 'America/New_York', LA = 'America/Los_Angeles', CH = 'America/Chicago', DE = 'America/Denver', UK = 'Europe/London', ES = 'Europe/Madrid', IT = 'Europe/Rome', IN = 'Asia/Kolkata', AT = 'Europe/Athens', NZ = 'Pacific/Auckland';
+  return [
+    // Heimspiel
+    ['Langen\u00adenslingen', D, 'Proscht!'],
+    // die Großen
+    ['New York', NY, 'Cheers!'], ['Rio de\u00a0Janeiro', 'America/Sao_Paulo', 'Saúde!'], ['London', UK, 'Cheers!'], ['Tokio', 'Asia/Tokyo', 'Kanpai!'], ['Sydney', 'Australia/Sydney', 'Cheers!'], ['Los Angeles', LA, 'Cheers!'], ['Honolulu', 'Pacific/Honolulu', 'Okole maluna!'], ['Chicago', CH, 'Cheers!'], ['Denver', DE, 'Cheers!'], ['Dubai', 'Asia/Dubai', 'Cheers!'], ['Bangkok', 'Asia/Bangkok', 'Chon gaew!'], ['Singapur', 'Asia/Singapore', 'Yam seng!'], ['Istanbul', 'Europe/Istanbul', 'Şerefe!'], ['Kapstadt', 'Africa/Johannesburg', 'Cheers!'], ['München', D, 'Prost!'], ['Auckland', NZ, 'Cheers!'], ['Anchorage', 'America/Anchorage', 'Cheers!'], ['Mumbai', IN, 'Cheers!'], ['Kathmandu', 'Asia/Kathmandu', 'Cheers!'],
+    // Nordamerika
+    ['Miami', NY, 'Cheers!'], ['San Francisco', LA, 'Cheers!'], ['Las Vegas', LA, 'Cheers!'], ['New Orleans', CH, 'Cheers!'], ['Mexiko-Stadt', 'America/Mexico_City', '¡Salud!'], ['Toronto', 'America/Toronto', 'Cheers!'], ['Boston', NY, 'Cheers!'], ['Washington', NY, 'Cheers!'], ['Dallas', CH, 'Cheers!'], ['Nashville', CH, 'Cheers!'], ['Houston', CH, 'Cheers!'], ['Seattle', LA, 'Cheers!'], ['San Diego', LA, 'Cheers!'], ['Vancouver', 'America/Vancouver', 'Cheers!'], ['Phoenix', 'America/Phoenix', 'Cheers!'], ['Salt Lake\u00a0City', DE, 'Cheers!'], ['Calgary', 'America/Edmonton', 'Cheers!'], ['Aspen', DE, 'Cheers!'], ['Austin', CH, 'Cheers!'], ['Memphis', CH, 'Cheers!'], ['Milwaukee', CH, 'Cheers!'], ['Winnipeg', 'America/Winnipeg', 'Cheers!'], ['Montréal', 'America/Toronto', 'Santé!'], ['Philadelphia', NY, 'Cheers!'], ['Atlanta', NY, 'Cheers!'], ['Detroit', 'America/Detroit', 'Cheers!'], ['Key West', NY, 'Cheers!'], ['Portland', LA, 'Cheers!'], ['Tijuana', 'America/Tijuana', '¡Salud!'], ['Banff', 'America/Edmonton', 'Cheers!'], ['Halifax', 'America/Halifax', 'Cheers!'], ['St. John’s', 'America/St_Johns', 'Cheers!'], ['Juneau', 'America/Juneau', 'Cheers!'], ['Fairbanks', 'America/Anchorage', 'Cheers!'],
+    // Mittel- und Südamerika, Karibik
+    ['Havanna', 'America/Havana', '¡Salud!'], ['Cancún', 'America/Cancun', '¡Salud!'], ['Acapulco', 'America/Mexico_City', '¡Salud!'], ['Guadalajara', 'America/Mexico_City', '¡Salud!'], ['San José', 'America/Costa_Rica', '¡Salud!'], ['Guatemala-Stadt', 'America/Guatemala', '¡Salud!'], ['Kingston', 'America/Jamaica', 'Cheers!'], ['Panama-Stadt', 'America/Panama', '¡Salud!'], ['Lima', 'America/Lima', '¡Salud!'], ['Bogotá', 'America/Bogota', '¡Salud!'], ['Cusco', 'America/Lima', '¡Salud!'], ['Cartagena', 'America/Bogota', '¡Salud!'], ['Quito', 'America/Guayaquil', '¡Salud!'], ['San Juan', 'America/Puerto_Rico', '¡Salud!'], ['Santo Domingo', 'America/Santo_Domingo', '¡Salud!'], ['Punta Cana', 'America/Santo_Domingo', '¡Salud!'], ['Bridgetown', 'America/Barbados', 'Cheers!'], ['La Paz', 'America/La_Paz', '¡Salud!'], ['Caracas', 'America/Caracas', '¡Salud!'], ['Manaus', 'America/Manaus', 'Saúde!'], ['Buenos Aires', 'America/Argentina/Buenos_Aires', '¡Salud!'], ['São Paulo', 'America/Sao_Paulo', 'Saúde!'], ['Santiago', 'America/Santiago', '¡Salud!'], ['Montevideo', 'America/Montevideo', '¡Salud!'], ['Salvador', 'America/Bahia', 'Saúde!'], ['Brasília', 'America/Sao_Paulo', 'Saúde!'], ['Recife', 'America/Recife', 'Saúde!'], ['Ushuaia', 'America/Argentina/Ushuaia', '¡Salud!'],
+    // Europa
+    ['Dublin', 'Europe/Dublin', 'Sláinte!'], ['Lissabon', 'Europe/Lisbon', 'Saúde!'], ['Reykjavík', 'Atlantic/Reykjavik', 'Skál!'], ['Edinburgh', UK, 'Slàinte mhath!'], ['Porto', 'Europe/Lisbon', 'Saúde!'], ['Liverpool', UK, 'Cheers!'], ['Manchester', UK, 'Cheers!'], ['Belfast', UK, 'Sláinte!'], ['Funchal', 'Atlantic/Madeira', 'Saúde!'], ['Las Palmas', 'Atlantic/Canary', '¡Salud!'],
+    ['Paris', 'Europe/Paris', 'Santé!'], ['Rom', IT, 'Salute!'], ['Barcelona', ES, 'Salut!'], ['Amsterdam', 'Europe/Amsterdam', 'Proost!'], ['Wien', 'Europe/Vienna', 'Prost!'], ['Berlin', D, 'Prost!'], ['Prag', 'Europe/Prague', 'Na zdraví!'], ['Madrid', ES, '¡Salud!'], ['Kopenhagen', 'Europe/Copenhagen', 'Skål!'], ['Stockholm', 'Europe/Stockholm', 'Skål!'], ['Brüssel', 'Europe/Brussels', 'Santé!'], ['Budapest', 'Europe/Budapest', 'Egészségedre!'], ['Zürich', 'Europe/Zurich', 'Proscht!'], ['Hamburg', D, 'Prost!'], ['Köln', D, 'Prost!'], ['Oslo', 'Europe/Oslo', 'Skål!'], ['Venedig', IT, 'Salute!'], ['Mailand', IT, 'Salute!'], ['Neapel', IT, 'Salute!'], ['Palma', ES, 'Salut!'], ['Ibiza', ES, 'Salut!'], ['Nizza', 'Europe/Paris', 'Santé!'], ['Monaco', 'Europe/Monaco', 'Santé!'], ['Warschau', 'Europe/Warsaw', 'Na zdrowie!'], ['Krakau', 'Europe/Warsaw', 'Na zdrowie!'], ['Dubrovnik', 'Europe/Zagreb', 'Živjeli!'], ['Belgrad', 'Europe/Belgrade', 'Živeli!'], ['Valletta', 'Europe/Malta', 'Saħħa!'],
+    ['Athen', AT, 'Jamas!'], ['Helsinki', 'Europe/Helsinki', 'Kippis!'], ['Mykonos', AT, 'Jamas!'], ['Santorin', AT, 'Jamas!'], ['Bukarest', 'Europe/Bucharest', 'Noroc!'], ['Sofia', 'Europe/Sofia', 'Nazdrave!'], ['Tallinn', 'Europe/Tallinn', 'Terviseks!'], ['Riga', 'Europe/Riga', 'Priekā!'], ['Vilnius', 'Europe/Vilnius', 'Į sveikatą!'], ['Antalya', 'Europe/Istanbul', 'Şerefe!'],
+    // Afrika und Naher Osten
+    ['Marrakesch', 'Africa/Casablanca', 'Bsaha!'], ['Casablanca', 'Africa/Casablanca', 'Bsaha!'], ['Dakar', 'Africa/Dakar', 'Santé!'], ['Accra', 'Africa/Accra', 'Cheers!'], ['Lagos', 'Africa/Lagos', 'Cheers!'], ['Kairo', 'Africa/Cairo', 'Fi sihhitak!'], ['Johannes\u00adburg', 'Africa/Johannesburg', 'Cheers!'], ['Tel Aviv', 'Asia/Jerusalem', 'L’chaim!'], ['Windhoek', 'Africa/Windhoek', 'Prost!'], ['Victoria Falls', 'Africa/Harare', 'Cheers!'], ['Nairobi', 'Africa/Nairobi', 'Maisha marefu!'], ['Sansibar', 'Africa/Dar_es_Salaam', 'Maisha marefu!'], ['Mombasa', 'Africa/Nairobi', 'Maisha marefu!'], ['Addis Abeba', 'Africa/Addis_Ababa', 'Letenachin!'], ['Abu Dhabi', 'Asia/Dubai', 'Cheers!'], ['Tiflis', 'Asia/Tbilisi', 'Gaumarjos!'], ['Port Louis', 'Indian/Mauritius', 'Santé!'], ['Baku', 'Asia/Baku', 'Nuş olsun!'], ['Jerewan', 'Asia/Yerevan', 'Kenazd!'],
+    // Asien
+    ['Almaty', 'Asia/Almaty', 'Densaulyq üshin!'], ['Taschkent', 'Asia/Tashkent', 'Oldik!'], ['Samarkand', 'Asia/Samarkand', 'Oldik!'], ['Astana', 'Asia/Almaty', 'Densaulyq üshin!'], ['Goa', IN, 'Cheers!'], ['Neu-Delhi', IN, 'Cheers!'], ['Kolkata', IN, 'Cheers!'], ['Bengaluru', IN, 'Cheers!'], ['Colombo', 'Asia/Colombo', 'Cheers!'], ['Thimphu', 'Asia/Thimphu', 'Tashi delek!'], ['Bischkek', 'Asia/Bishkek', 'Den sooluk üchün!'], ['Rangun', 'Asia/Yangon', 'Cheers!'],
+    ['Hanoi', 'Asia/Ho_Chi_Minh', 'Dô!'], ['Phuket', 'Asia/Bangkok', 'Chon gaew!'], ['Saigon', 'Asia/Ho_Chi_Minh', 'Dô!'], ['Jakarta', 'Asia/Jakarta', 'Bersulang!'], ['Chiang Mai', 'Asia/Bangkok', 'Chon gaew!'], ['Phnom Penh', 'Asia/Phnom_Penh', 'Chol muoy!'],
+    ['Hongkong', 'Asia/Hong_Kong', 'Gon bui!'], ['Shanghai', 'Asia/Shanghai', 'Ganbei!'], ['Peking', 'Asia/Shanghai', 'Ganbei!'], ['Bali', 'Asia/Makassar', 'Bersulang!'], ['Manila', 'Asia/Manila', 'Tagay!'], ['Taipeh', 'Asia/Taipei', 'Ganbei!'], ['Kuala Lumpur', 'Asia/Kuala_Lumpur', 'Yam seng!'], ['Macau', 'Asia/Macau', 'Gon bui!'], ['Perth', 'Australia/Perth', 'Cheers!'],
+    ['Seoul', 'Asia/Seoul', 'Geonbae!'], ['Osaka', 'Asia/Tokyo', 'Kanpai!'], ['Kyoto', 'Asia/Tokyo', 'Kanpai!'], ['Sapporo', 'Asia/Tokyo', 'Kanpai!'], ['Busan', 'Asia/Seoul', 'Geonbae!'],
+    // Australien und Pazifik
+    ['Melbourne', 'Australia/Melbourne', 'Cheers!'], ['Brisbane', 'Australia/Brisbane', 'Cheers!'], ['Cairns', 'Australia/Brisbane', 'Cheers!'], ['Hobart', 'Australia/Hobart', 'Cheers!'], ['Canberra', 'Australia/Sydney', 'Cheers!'], ['Adelaide', 'Australia/Adelaide', 'Cheers!'], ['Darwin', 'Australia/Darwin', 'Cheers!'], ['Alice Springs', 'Australia/Darwin', 'Cheers!'],
+    ['Wellington', NZ, 'Cheers!'], ['Queenstown', NZ, 'Cheers!'], ['Christ\u00adchurch', NZ, 'Cheers!'], ['Suva', 'Pacific/Fiji', 'Bula!'], ['Nadi', 'Pacific/Fiji', 'Bula!'], ['Nouméa', 'Pacific/Noumea', 'Santé!'], ['Port Vila', 'Pacific/Efate', 'Santé!'], ['Nukuʻalofa', 'Pacific/Tongatapu', 'ʻOfa atu!'], ['Apia', 'Pacific/Apia', 'Manuia!'], ['Pago Pago', 'Pacific/Pago_Pago', 'Manuia!'], ['Papeete', 'Pacific/Tahiti', 'Manuia!'], ['Bora Bora', 'Pacific/Tahiti', 'Manuia!'],
+    // Lückenfüller mitten im Atlantik
+    ['Ponta Delgada', 'Atlantic/Azores', 'Saúde!'], ['Praia', 'Atlantic/Cape_Verde', 'Saúde!'], ['Mindelo', 'Atlantic/Cape_Verde', 'Saúde!'], ['Nuuk', 'America/Nuuk', 'Kasuutta!'], ['Fernando de\u00a0Noronha', 'America/Noronha', 'Saúde!'], ['Adak', 'America/Adak', 'Cheers!'],
+  ];
+})();
