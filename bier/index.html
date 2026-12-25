@@ -25,7 +25,7 @@
   --oben:env(safe-area-inset-top,0px); --unten:env(safe-area-inset-bottom,0px);
   /* eine Entwurfs-Einheit: der Entwurf ist 390 breit und braucht 826 in der Höhe */
   --s:min(100vw / 390, (100dvh - var(--oben) - var(--unten)) / 826);
-  --halo:#ffe900;
+  --halo:#ffe900; color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -84,6 +84,7 @@ button:focus-visible{outline:3px solid var(--halo);outline-offset:3px}
 .droi #uhr svg{transform:rotate(-8deg)}
 
 dialog{margin:auto;width:min(380px,calc(100vw - 28px));max-height:calc(100dvh - 28px - var(--oben) - var(--unten));overflow:auto;border:1px solid #303030;border-radius:24px;padding:26px 24px 22px;background:#101010;color:#fff;font-size:16px;line-height:1.45;user-select:text;-webkit-user-select:text}
+dialog{scrollbar-width:thin;scrollbar-color:#444 transparent}
 dialog::backdrop{background:rgba(0,0,0,.72)}
 dialog[open]{animation:rein .3s ease-out}
 @keyframes rein{from{opacity:0;transform:translateY(24px)}}
