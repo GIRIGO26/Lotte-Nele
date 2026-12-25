@@ -79,9 +79,9 @@ button:focus-visible{outline:3px solid var(--halo);outline-offset:3px}
 #rad{position:fixed;z-index:1;top:calc(var(--oben) + 4px);right:6px;width:48px;height:48px;display:grid;place-items:center;color:#9a9a9a}
 #rad svg{width:26px;height:26px}
 #impressum{display:block;margin:0 auto;min-height:36px;padding:0 16px;font-size:max(13px,calc(var(--s)*14));color:#9a9a9a}
-/* Ab droi hängt auch der Heiligenschein um die Uhr schief */
+/* Beim Drui-Bier hängt auch der Heiligenschein um die Uhr schief */
 #uhr svg{transition:transform .6s cubic-bezier(.3,1.9,.5,1)}
-.droi #uhr svg{transform:rotate(-8deg)}
+.drui #uhr svg{transform:rotate(-8deg)}
 
 dialog{margin:auto;width:min(380px,calc(100vw - 28px));max-height:calc(100dvh - 28px - var(--oben) - var(--unten));overflow:auto;border:1px solid #303030;border-radius:24px;padding:26px 24px 22px;background:#101010;color:#fff;font-size:16px;line-height:1.45;user-select:text;-webkit-user-select:text}
 dialog{scrollbar-width:thin;scrollbar-color:#444 transparent}
@@ -102,18 +102,18 @@ dialog ol{padding-left:1.2em;display:grid;gap:8px}
 #schalter{position:relative;display:block;width:100%;height:92px;margin-top:22px;border-radius:46px;background:#000;border:2px solid #4a4a4a;color:#fff;font-size:21px;font-weight:800;line-height:1.08;text-transform:uppercase;letter-spacing:.02em}
 #schalter .wort{position:absolute;top:0;bottom:0;left:92px;right:14px;display:grid;place-items:center;transition:opacity .25s}
 #schalter .d{left:14px;right:92px;opacity:0}
-.droi #schalter .v{opacity:0}.droi #schalter .d{opacity:1}
+.drui #schalter .v{opacity:0}.drui #schalter .d{opacity:1}
 #knubbel{position:absolute;left:8px;top:8px;width:72px;height:72px;transition:left .55s cubic-bezier(.5,0,.3,1.15)}
-.droi #knubbel{left:calc(100% - 80px)}
+.drui #knubbel{left:calc(100% - 80px)}
 #rolle{position:absolute;inset:0;border-radius:50%;background:#fff;transition:transform .55s cubic-bezier(.5,0,.3,1.15)}
 #rolle::before{content:"";position:absolute;inset:14px 12px 7px;background:#000;-webkit-mask:url(dolde.png) center/contain no-repeat;mask:url(dolde.png) center/contain no-repeat}
-.droi #rolle{transform:rotate(372deg)}
+.drui #rolle{transform:rotate(372deg)}
 #schein{position:absolute;left:14px;top:-13px;width:44px;height:17px;border:4px solid var(--halo);border-radius:50%;transition:transform .7s .3s cubic-bezier(.3,2.2,.5,1)}
-.droi #schein{transform:translate(24px,9px) rotate(38deg)}
+.drui #schein{transform:translate(24px,9px) rotate(38deg)}
 .enden{display:flex;justify-content:space-between;margin-top:8px;padding:0 14px;font-size:14px;color:#8e8e8e}
 .enden span{transition:color .3s}
-.enden span:first-child,.droi .enden span:last-child{color:#fff}
-.droi .enden span:first-child{color:#8e8e8e}
+.enden span:first-child,.drui .enden span:last-child{color:#fff}
+.drui .enden span:first-child{color:#8e8e8e}
 #spruch{margin-top:16px;min-height:4.4em;text-align:center;text-wrap:balance}
 /* Start: erst steht der Hopfen da wie auf dem Startbildschirm, dann kommt der Rest dazu */
 #logo{animation:auf .5s ease-out}
@@ -156,9 +156,9 @@ dialog ol{padding-left:1.2em;display:grid;gap:8px}
 
 <dialog id="optionen" aria-labelledby="optionen-titel">
   <h2 id="optionen-titel">Ab wann darfst du?</h2>
-  <button id="schalter" type="button" role="switch" aria-checked="false" aria-label="Koi Bier vor droi">
+  <button id="schalter" type="button" role="switch" aria-checked="false" aria-label="S’Drui-Bier: ab drei statt ab vier">
     <span class="wort v" aria-hidden="true"><span>Kein Bier<br>vor vier</span></span>
-    <span class="wort d" aria-hidden="true"><span>Koi Bier<br>vor droi</span></span>
+    <span class="wort d" aria-hidden="true"><span style="font-size:min(23px,5.7vw);white-space:nowrap">S’Drui-Bier</span></span>
     <span id="knubbel" aria-hidden="true"><span id="rolle"></span><span id="schein"></span></span>
   </button>
   <div class="enden" aria-hidden="true"><span>Hochdeutsch</span><span>Schwäbisch</span></div>
@@ -218,7 +218,7 @@ const T = {
     frueh: (z) => 'Bei dir ist es erst ' + z + ' Uhr. Zählt nicht.', spaet: (z) => 'Bei dir ist es ' + z + ' Uhr. Passt auch.',
     prost: 'Prost!', weiter: 'Andere Stadt', titel: 'Ab wann darfst du?', passt: 'Passt', spruch: 'Brav. Der Heiligenschein sitzt.',
     auch: 'Du willst auch so was haben?', melde: 'Eigene App, eigenes Logo, eigener Quatsch? Dann melde dich hier:' },
-  3: { kopf: 'Koi Bier vor droi? En', sagt: (o) => 'En ' + o + ' sagt mr jetzt', genau: 'om gnau', schon: 'isch’s scho',
+  3: { kopf: 'S’Drui-Bier gibt’s jetzt en', sagt: (o) => 'En ' + o + ' sagt mr jetzt', genau: 'om gnau', schon: 'do isch’s scho',
     rest: (m) => 'No ' + m + (m === 1 ? ' Minut' : ' Minuta') + ', dann d’nächschte Stadt',
     frueh: (z) => 'Bei dir isch’s erscht ' + z + '. Des zählt net.', spaet: (z) => 'Bei dir isch’s ' + z + '. Basst scho.',
     prost: 'Proscht!', weiter: 'Andre Stadt', titel: 'Ab wann derfsch?', passt: 'Basst', spruch: 'A ganze Stond gspart! Bloß dr Heiligaschei hängt jetzt a bissle schief.',
@@ -228,7 +228,7 @@ let ab = 4;
 try { if (localStorage.getItem('bier-ab') === '3') ab = 3; } catch {}
 function stelleUm() {
   const t = T[ab];
-  koerper.classList.toggle('droi', ab === 3);
+  koerper.classList.toggle('drui', ab === 3);
   $('schalter').setAttribute('aria-checked', ab === 3);
   setze($('prost'), t.prost); setze($('weiter').querySelector('span'), t.weiter);
   setze($('optionen-titel'), t.titel); setze($('passt'), t.passt); setze($('spruch'), t.spruch);
