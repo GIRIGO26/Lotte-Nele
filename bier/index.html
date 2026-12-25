@@ -23,8 +23,8 @@
 @font-face{font-family:Franklin;font-weight:800;src:url(libre-franklin-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026;font-display:block}
 :root{
   --oben:env(safe-area-inset-top,0px); --unten:env(safe-area-inset-bottom,0px);
-  /* eine Entwurfs-Einheit: der Entwurf ist 390 breit und braucht 796 in der Höhe */
-  --s:min(100vw / 390, (100dvh - var(--oben) - var(--unten)) / 796);
+  /* eine Entwurfs-Einheit: der Entwurf ist 390 breit und braucht 826 in der Höhe */
+  --s:min(100vw / 390, (100dvh - var(--oben) - var(--unten)) / 826);
   --halo:#ffe900;
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -35,7 +35,7 @@ body{background:#000;color:#fff;font:500 16px/1.3 Franklin,system-ui,sans-serif;
 /* Das Bier läuft nur beim Prost ein, bis knapp unters Logo */
 #bier{position:absolute;inset:0;top:calc(var(--oben) + var(--s)*306);background:linear-gradient(#f0a81f,#c96c0c);transform:translateY(calc(100% + var(--s)*140));transition:transform .6s cubic-bezier(.5,0,.9,.6)}
 #schaum{position:absolute;left:-40px;right:-40px;bottom:100%;height:calc(var(--s)*130);margin-bottom:calc(var(--s)*-72);background:repeat-x 0 0/auto 100%;animation:schwappen 5s ease-in-out infinite}
-main{position:fixed;inset:0;margin:auto;width:calc(var(--s)*342);padding:calc(var(--oben) + var(--s)*22) 0 calc(var(--unten) + var(--s)*18);display:flex;flex-direction:column;align-items:center;text-align:center}
+main{position:fixed;inset:0;margin:auto;width:calc(var(--s)*342);padding:calc(var(--oben) + var(--s)*22) 0 calc(var(--unten) + var(--s)*8);display:flex;flex-direction:column;align-items:center;text-align:center}
 #logo{flex:none;display:block;width:calc(var(--s)*192);height:auto}
 p{font-size:calc(var(--s)*20)}
 #kopf{margin-top:calc(var(--s)*33)}
@@ -68,17 +68,52 @@ button:focus-visible{outline:3px solid var(--halo);outline-offset:3px}
 @media (orientation:landscape) and (max-height:560px){
   :root{--s:min(100vw / 800, (100dvh - var(--oben) - var(--unten)) / 404)}
   main{width:calc(var(--s)*730);padding:0 0 0 calc(var(--s)*388);justify-content:center}
-  #logo{position:absolute;left:calc(var(--s)*75);top:calc(var(--oben) + var(--s)*22);transition:opacity .2s}.voll #logo{opacity:0}
+  #logo{position:absolute;width:calc(var(--s)*176);left:calc(var(--s)*83);top:calc(var(--oben) + var(--s)*16);transition:opacity .2s}.voll #logo{opacity:0}
   nav{position:absolute;left:0;bottom:calc(var(--unten) + var(--s)*14);width:calc(var(--s)*342)}
-  .reihe button{min-height:40px}
+  .reihe button{min-height:36px}
+  #impressum{min-height:28px}
   #kopf{margin-top:0}
   #bier{top:calc(var(--s)*-60)}
+  .voll #rad{opacity:0}
 }
-dialog{margin:auto;width:min(340px,calc(100vw - 32px));border:0;border-radius:22px;padding:26px 24px 20px;background:#fff;color:#000;font-size:17px;user-select:text}
-dialog::backdrop{background:rgba(0,0,0,.75)}
-dialog h2{font-size:23px;font-weight:800;line-height:1.15;margin-bottom:14px}
-dialog ol{padding-left:1.2em;line-height:1.4;display:grid;gap:8px}
-dialog button{margin-top:18px;width:100%;height:52px;border-radius:26px;background:#000;color:#fff}
+#rad{position:fixed;z-index:1;top:calc(var(--oben) + 4px);right:6px;width:48px;height:48px;display:grid;place-items:center;color:#9a9a9a}
+#rad svg{width:26px;height:26px}
+#impressum{display:block;margin:0 auto;min-height:36px;padding:0 16px;font-size:max(13px,calc(var(--s)*14));color:#9a9a9a}
+/* Ab droi hängt auch der Heiligenschein um die Uhr schief */
+#uhr svg{transition:transform .6s cubic-bezier(.3,1.9,.5,1)}
+.droi #uhr svg{transform:rotate(-8deg)}
+
+dialog{margin:auto;width:min(380px,calc(100vw - 28px));max-height:calc(100dvh - 28px - var(--oben) - var(--unten));overflow:auto;border:1px solid #303030;border-radius:24px;padding:26px 24px 22px;background:#101010;color:#fff;font-size:16px;line-height:1.45;user-select:text;-webkit-user-select:text}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog[open]{animation:rein .3s ease-out}
+@keyframes rein{from{opacity:0;transform:translateY(24px)}}
+dialog h2{font-size:25px;font-weight:800;line-height:1.12;margin-bottom:14px;text-wrap:balance}
+dialog h3{font-size:16px;font-weight:800;margin:22px 0 4px}
+dialog p,dialog address{font-size:16px;font-style:normal;color:#d2d2d2}
+dialog p+p{margin-top:10px}
+dialog a{color:#fff;text-underline-offset:3px}
+dialog ol{padding-left:1.2em;display:grid;gap:8px}
+.zu{margin-top:22px;width:100%;min-height:52px;border-radius:26px;background:#fff;color:#000;font-weight:800}
+.mail{display:flex;align-items:center;justify-content:center;margin-top:18px;min-height:52px;padding:0 12px;border-radius:26px;background:#fff;color:#000!important;font-weight:800;text-decoration:none}
+.klein{font-size:14px!important;color:#a8a8a8!important}
+
+/* Der Schalter: der Hopfen rollt rüber, und der Heiligenschein kommt nicht ganz mit */
+#schalter{position:relative;display:block;width:100%;height:92px;margin-top:22px;border-radius:46px;background:#000;border:2px solid #4a4a4a;color:#fff;font-size:21px;font-weight:800;line-height:1.08;text-transform:uppercase;letter-spacing:.02em}
+#schalter .wort{position:absolute;top:0;bottom:0;left:92px;right:14px;display:grid;place-items:center;transition:opacity .25s}
+#schalter .d{left:14px;right:92px;opacity:0}
+.droi #schalter .v{opacity:0}.droi #schalter .d{opacity:1}
+#knubbel{position:absolute;left:8px;top:8px;width:72px;height:72px;transition:left .55s cubic-bezier(.5,0,.3,1.15)}
+.droi #knubbel{left:calc(100% - 80px)}
+#rolle{position:absolute;inset:0;border-radius:50%;background:#fff;transition:transform .55s cubic-bezier(.5,0,.3,1.15)}
+#rolle::before{content:"";position:absolute;inset:14px 12px 7px;background:#000;-webkit-mask:url(dolde.png) center/contain no-repeat;mask:url(dolde.png) center/contain no-repeat}
+.droi #rolle{transform:rotate(372deg)}
+#schein{position:absolute;left:14px;top:-13px;width:44px;height:17px;border:4px solid var(--halo);border-radius:50%;transition:transform .7s .3s cubic-bezier(.3,2.2,.5,1)}
+.droi #schein{transform:translate(24px,9px) rotate(38deg)}
+.enden{display:flex;justify-content:space-between;margin-top:8px;padding:0 14px;font-size:14px;color:#8e8e8e}
+.enden span{transition:color .3s}
+.enden span:first-child,.droi .enden span:last-child{color:#fff}
+.droi .enden span:first-child{color:#8e8e8e}
+#spruch{margin-top:16px;min-height:4.4em;text-align:center;text-wrap:balance}
 /* Start: erst steht der Hopfen da wie auf dem Startbildschirm, dann kommt der Rest dazu */
 #logo{animation:auf .5s ease-out}
 #perlen,#glas,nav{animation:auf .6s .2s ease-out backwards}
@@ -91,6 +126,7 @@ dialog button{margin-top:18px;width:100%;height:52px;border-radius:26px;backgrou
 </head>
 <body>
 <div id="glas" aria-hidden="true"><div id="perlen"></div><div id="bier"><div id="schaum"></div></div></div>
+<button id="rad" type="button" aria-label="Einstellungen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.88 1.2V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-2.91-1.15l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0-1.2-2.88H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.15-2.91l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 2.88 1.2l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
 <main>
   <img id="logo" src="logo.png" width="558" height="640" alt="Jörgen Bräu">
   <p id="kopf" class="text">Kein Bier vor vier? In</p>
@@ -105,15 +141,44 @@ dialog button{margin-top:18px;width:100%;height:52px;border-radius:26px;backgrou
   <nav>
     <button id="prost" type="button">Prost!</button>
     <div class="reihe text">
-      <button id="weiter" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3v5h-5"/></svg>Andere Stadt</button>
+      <button id="weiter" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3v5h-5"/></svg><span>Andere Stadt</span></button>
       <button id="laden" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Als App</button>
     </div>
+    <button id="impressum" class="text" type="button">Impressum</button>
   </nav>
 </main>
 <dialog id="hilfe" aria-labelledby="hilfe-titel">
   <h2 id="hilfe-titel">Als App speichern</h2>
   <ol id="schritte"></ol>
-  <button type="button" id="zu">Alles klar</button>
+  <button type="button" class="zu">Alles klar</button>
+</dialog>
+
+<dialog id="optionen" aria-labelledby="optionen-titel">
+  <h2 id="optionen-titel">Ab wann darfst du?</h2>
+  <button id="schalter" type="button" role="switch" aria-checked="false" aria-label="Koi Bier vor droi">
+    <span class="wort v" aria-hidden="true"><span>Kein Bier<br>vor vier</span></span>
+    <span class="wort d" aria-hidden="true"><span>Koi Bier<br>vor droi</span></span>
+    <span id="knubbel" aria-hidden="true"><span id="rolle"></span><span id="schein"></span></span>
+  </button>
+  <div class="enden" aria-hidden="true"><span>Hochdeutsch</span><span>Schwäbisch</span></div>
+  <p id="spruch" aria-live="polite"></p>
+  <button type="button" class="zu" id="passt">Passt</button>
+</dialog>
+
+<dialog id="wer" aria-labelledby="wer-titel">
+  <h2 id="wer-titel">Aus Bieridee wird App.</h2>
+  <p>An Heiligabend um 22:50 Uhr war das hier noch eine Bieridee. Um 23:14 Uhr war die App online.</p>
+  <p>Du hast auch so eine Idee, fürs Geschäft oder einfach zum Spaß? Schreib mir, bevor das Glas leer ist.</p>
+  <a class="mail" href="mailto:bjoern@ar-giri.com?subject=Ich%20hab%20da%20eine%20Bieridee">bjoern@ar-giri.com</a>
+  <h3>Impressum</h3>
+  <address>Dr. Schwerdtfeger UG (haftungsbeschränkt)<br>c/o Impact Hub<br>Gotzinger Straße 8<br>81371 München</address>
+  <p style="margin-top:10px">Geschäftsführer:<br>Dr. Björn Schwerdtfeger</p>
+  <p>E-Mail: <a href="mailto:bjoern@ar-giri.com">bjoern@ar-giri.com</a><br>Amtsgericht München<br>HRB 251305</p>
+  <h3>Datenschutz</h3>
+  <p class="klein">Die App fragt keine Daten ab. Deine Einstellungen merkt sie sich nur auf deinem Handy. Die Seite liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technische Daten wie deine IP-Adresse.</p>
+  <h3>Logo</h3>
+  <p class="klein">Mit freundlicher Genehmigung von Jörgen Bräu, Langenenslingen.</p>
+  <button type="button" class="zu">Zurück zum Bier</button>
 </dialog>
 
 <script src="staedte.js"></script>
@@ -144,20 +209,41 @@ const groesse = (t) => {
   return Math.floor(Math.max(Math.min(76, 338 / ganz), teile.length > 1 ? Math.min(teile.length > 2 ? 40 : 60, 338 / (lang + (t.includes('\u00ad') ? .35 : 0))) : 0));
 };
 
+/* Zwei Sprachen, zwei Uhrzeiten */
+const T = {
+  4: { kopf: 'Kein Bier vor vier? In', sagt: (o) => 'In ' + o + ' sagt man jetzt', genau: 'um genau', schon: 'ist es schon',
+    rest: (m) => 'Noch ' + m + (m === 1 ? ' Minute' : ' Minuten') + ', dann nächste Stadt',
+    frueh: (z) => 'Bei dir ist es erst ' + z + ' Uhr. Zählt nicht.', spaet: (z) => 'Bei dir ist es ' + z + ' Uhr. Passt auch.',
+    prost: 'Prost!', weiter: 'Andere Stadt', titel: 'Ab wann darfst du?', passt: 'Passt', spruch: 'Brav. Der Heiligenschein sitzt.' },
+  3: { kopf: 'Koi Bier vor droi? En', sagt: (o) => 'En ' + o + ' sagt mr jetzt', genau: 'om gnau', schon: 'isch’s scho',
+    rest: (m) => 'No ' + m + (m === 1 ? ' Minut' : ' Minuta') + ', dann d’nächschte Stadt',
+    frueh: (z) => 'Bei dir isch’s erscht ' + z + '. Des zählt net.', spaet: (z) => 'Bei dir isch’s ' + z + '. Basst scho.',
+    prost: 'Proscht!', weiter: 'Andre Stadt', titel: 'Ab wann derfsch?', passt: 'Basst', spruch: 'A ganze Stond gspart! Bloß dr Heiligaschei hängt jetzt a bissle schief.' },
+};
+let ab = 4;
+try { if (localStorage.getItem('bier-ab') === '3') ab = 3; } catch {}
+function stelleUm() {
+  const t = T[ab];
+  koerper.classList.toggle('droi', ab === 3);
+  $('schalter').setAttribute('aria-checked', ab === 3);
+  setze($('prost'), t.prost); setze($('weiter').querySelector('span'), t.weiter);
+  setze($('optionen-titel'), t.titel); setze($('passt'), t.passt); setze($('spruch'), t.spruch);
+}
+
 function male() {
   const d = new Date(Date.now() + versatz);
-  offen = orte.map((o) => ({ ...o, u: uhr(o.f, d) })).filter((o) => o.u.h === 16);
+  offen = orte.map((o) => ({ ...o, u: uhr(o.f, d) })).filter((o) => o.u.h === ab + 12);
   const o = offen.find((x) => x.name === gewaehlt) || offen[0];
   if (!o) return;
   jetztOrt = o;
-  const titel = prost ? o.spruch : o.name, min = 60 - o.u.m, hier = uhr(hierF, d);
+  const titel = prost ? o.spruch : o.name, min = 60 - o.u.m, hier = uhr(hierF, d), t = T[ab];
   setze($('stadt').firstElementChild, titel);
   $('stadt').style.setProperty('--g', groesse(titel));
-  setze($('kopf'), prost ? 'In ' + o.name.replace('\u00ad', '') + ' sagt man jetzt' : 'Kein Bier vor vier? In');
-  setze($('mitte'), prost ? 'um genau' : 'ist es schon');
+  setze($('kopf'), prost ? t.sagt(o.name.replace('\u00ad', '')) : t.kopf);
+  setze($('mitte'), prost ? t.genau : t.schon);
   setze($('zeit'), o.u.s);
-  setze($('rest'), 'Noch ' + min + (min === 1 ? ' Minute' : ' Minuten') + ', dann nächste Stadt');
-  setze($('daheim'), hier.h < 16 ? 'Bei dir ist es erst ' + hier.s + ' Uhr. Zählt nicht.' : 'Bei dir ist es ' + hier.s + ' Uhr. Passt auch.');
+  setze($('rest'), t.rest(min));
+  setze($('daheim'), hier.h < ab + 12 ? t.frueh(hier.s) : t.spaet(hier.s));
   $('ring').setAttribute('stroke-dasharray', min + ' 60');
 }
 
@@ -215,7 +301,8 @@ if (!alsApp) {
   addEventListener('appinstalled', () => { merke(true); knopf(false); });
 }
 /* Bereits installierte Fassung ohne Vollbild: beim ersten Tippen die Navigationsleiste ausblenden */
-if (alsApp && !vollbild && document.fullscreenEnabled) addEventListener('click', () => {
+if (alsApp && !vollbild && document.fullscreenEnabled) addEventListener('click', (e) => {
+  if (e.target.closest?.('dialog, #rad, #impressum, #laden')) return;
   if (!document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
 }, true);
 $('laden').onclick = async () => {
@@ -226,9 +313,26 @@ $('laden').onclick = async () => {
     : /SamsungBrowser/.test(ua) ? ['Unten rechts das Menü mit den drei Strichen öffnen', '„Seite hinzufügen zu“ tippen', '„Startbildschirm“ und dann „Hinzufügen“ wählen']
     : ['Im Browser-Menü die drei Punkte öffnen', '„Zum Startbildschirm“ tippen', '„Installieren“ wählen'];
   $('schritte').innerHTML = schritte.map((t) => `<li>${t}</li>`).join('');
-  $('hilfe').showModal();
+  auf('hilfe');
 };
-$('zu').onclick = () => $('hilfe').close();
+
+/* Dialoge: Knopf, Tippen daneben und Zurück-Taste schließen */
+document.querySelectorAll('dialog').forEach((d) => {
+  d.querySelector('.zu').onclick = () => d.close();
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+});
+const auf = (id) => { $(id).showModal(); $(id).scrollTop = 0; };
+$('rad').onclick = () => auf('optionen');
+$('impressum').onclick = () => auf('wer');
+$('schalter').onclick = () => {
+  ab = ab === 4 ? 3 : 4; gewaehlt = null;
+  try { localStorage.setItem('bier-ab', ab); } catch {}
+  navigator.vibrate?.(ab === 3 ? [40, 60, 40] : 40);
+  stelleUm(); male();
+};
+if (location.hash === '#impressum') auf('wer');
+
+stelleUm();
 
 male();
 document.fonts.load('800 60px Franklin', 'AÇŞ').then(male);
