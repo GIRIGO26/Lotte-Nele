@@ -166,14 +166,15 @@ dialog ol{padding-left:1.2em;display:grid;gap:8px}
 </dialog>
 
 <dialog id="wer" aria-labelledby="wer-titel">
-  <h2 id="wer-titel">Aus Bieridee wird App.</h2>
+  <h2 id="wer-titel">Du willst auch so was haben?</h2>
   <p>An Heiligabend um 22:50 Uhr war das hier noch eine Bieridee. Um 23:14 Uhr war die App online.</p>
-  <p>Du hast auch so eine Idee, fürs Geschäft oder einfach zum Spaß? Schreib mir, bevor das Glas leer ist.</p>
-  <a class="mail" href="mailto:bjoern@ar-giri.com?subject=Ich%20hab%20da%20eine%20Bieridee">bjoern@ar-giri.com</a>
+  <p id="melde">Eigene App, eigenes Logo, eigener Quatsch? Dann melde dich hier:</p>
+  <a class="mail" href="mailto:hallo@leia-ai.de?subject=Ich%20will%20auch%20so%20eine%20App">hallo@leia-ai.de</a>
   <h3>Impressum</h3>
-  <address>Dr. Schwerdtfeger UG (haftungsbeschränkt)<br>c/o Impact Hub<br>Gotzinger Straße 8<br>81371 München</address>
+  <address>Dr. Schwerdtfeger UG (haftungsbeschränkt)<br>Gotzinger Str. 8<br>81371 München<br>Deutschland</address>
   <p style="margin-top:10px">Geschäftsführer:<br>Dr. Björn Schwerdtfeger</p>
-  <p>E-Mail: <a href="mailto:bjoern@ar-giri.com">bjoern@ar-giri.com</a><br>Amtsgericht München<br>HRB 251305</p>
+  <p>E-Mail: <a href="mailto:hallo@leia-ai.de">hallo@leia-ai.de</a><br>Telefon: <a href="tel:+491752457235">+49 175 2457235</a></p>
+  <p>Amtsgericht München, HRB&nbsp;251305<br>USt-IdNr.: DE326648730</p>
   <h3>Datenschutz</h3>
   <p class="klein">Die App fragt keine Daten ab. Deine Einstellungen merkt sie sich nur auf deinem Handy. Die Seite liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technische Daten wie deine IP-Adresse.</p>
   <h3>Logo</h3>
@@ -214,11 +215,13 @@ const T = {
   4: { kopf: 'Kein Bier vor vier? In', sagt: (o) => 'In ' + o + ' sagt man jetzt', genau: 'um genau', schon: 'ist es schon',
     rest: (m) => 'Noch ' + m + (m === 1 ? ' Minute' : ' Minuten') + ', dann nächste Stadt',
     frueh: (z) => 'Bei dir ist es erst ' + z + ' Uhr. Zählt nicht.', spaet: (z) => 'Bei dir ist es ' + z + ' Uhr. Passt auch.',
-    prost: 'Prost!', weiter: 'Andere Stadt', titel: 'Ab wann darfst du?', passt: 'Passt', spruch: 'Brav. Der Heiligenschein sitzt.' },
+    prost: 'Prost!', weiter: 'Andere Stadt', titel: 'Ab wann darfst du?', passt: 'Passt', spruch: 'Brav. Der Heiligenschein sitzt.',
+    auch: 'Du willst auch so was haben?', melde: 'Eigene App, eigenes Logo, eigener Quatsch? Dann melde dich hier:' },
   3: { kopf: 'Koi Bier vor droi? En', sagt: (o) => 'En ' + o + ' sagt mr jetzt', genau: 'om gnau', schon: 'isch’s scho',
     rest: (m) => 'No ' + m + (m === 1 ? ' Minut' : ' Minuta') + ', dann d’nächschte Stadt',
     frueh: (z) => 'Bei dir isch’s erscht ' + z + '. Des zählt net.', spaet: (z) => 'Bei dir isch’s ' + z + '. Basst scho.',
-    prost: 'Proscht!', weiter: 'Andre Stadt', titel: 'Ab wann derfsch?', passt: 'Basst', spruch: 'A ganze Stond gspart! Bloß dr Heiligaschei hängt jetzt a bissle schief.' },
+    prost: 'Proscht!', weiter: 'Andre Stadt', titel: 'Ab wann derfsch?', passt: 'Basst', spruch: 'A ganze Stond gspart! Bloß dr Heiligaschei hängt jetzt a bissle schief.',
+    auch: 'Du willsch au so ebbes han?', melde: 'Eigene App, eigenes Logo, eigener Bledsinn? No meld de do:' },
 };
 let ab = 4;
 try { if (localStorage.getItem('bier-ab') === '3') ab = 3; } catch {}
@@ -228,6 +231,7 @@ function stelleUm() {
   $('schalter').setAttribute('aria-checked', ab === 3);
   setze($('prost'), t.prost); setze($('weiter').querySelector('span'), t.weiter);
   setze($('optionen-titel'), t.titel); setze($('passt'), t.passt); setze($('spruch'), t.spruch);
+  setze($('wer-titel'), t.auch); setze($('melde'), t.melde);
 }
 
 function male() {
