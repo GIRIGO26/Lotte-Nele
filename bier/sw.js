@@ -1,6 +1,6 @@
 // Läuft auch ohne Netz: erst frisch aus dem Netz, sonst aus dem Speicher.
-const SPEICHER = 'bier-5';
-const DATEIEN = ['./', 'staedte.js', 'logo.png', 'dolde.png', 'bier-4.webmanifest', 'hopfen-192.png',
+const SPEICHER = 'bier-6';
+const DATEIEN = ['./', 'staedte.js', 'bart.png', 'heiligenschein.png', 'dolde.png', 'bier-4.webmanifest', 'hopfen-192.png',
   'kreide.jpg', 'libre-franklin-latin-300-normal.woff2',
   'libre-franklin-latin-500-normal.woff2', 'libre-franklin-latin-ext-500-normal.woff2',
   'libre-franklin-latin-800-normal.woff2', 'libre-franklin-latin-ext-800-normal.woff2'];

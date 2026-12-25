@@ -36,7 +36,12 @@ body{background:#000;color:#fff;font:500 16px/1.3 Franklin,system-ui,sans-serif;
 #bier{position:absolute;inset:0;top:calc(var(--oben) + var(--s)*306);background:linear-gradient(#f0a81f,#c96c0c);transform:translateY(calc(100% + var(--s)*140));transition:transform .6s cubic-bezier(.5,0,.9,.6)}
 #schaum{position:absolute;left:-40px;right:-40px;bottom:100%;height:calc(var(--s)*130);margin-bottom:calc(var(--s)*-72);background:repeat-x 0 0/auto 100%;animation:schwappen 5s ease-in-out infinite}
 main{position:fixed;inset:0;margin:auto;width:calc(var(--s)*342);padding:calc(var(--oben) + var(--s)*22) 0 calc(var(--unten) + var(--s)*8);display:flex;flex-direction:column;align-items:center;text-align:center}
-#logo{flex:none;display:block;width:calc(var(--s)*192);height:auto}
+#logo{position:relative;flex:none;width:calc(var(--s)*192);aspect-ratio:558/640}
+#logo img{position:absolute;display:block;height:auto}
+#bart{left:0;top:0;width:100%}
+#heilig{left:29.53%;top:0;width:41.29%;transition:transform .8s cubic-bezier(.3,2.1,.5,1)}
+/* Beim Drui-Bier hängt der Heiligenschein auf halb acht */
+.schief #heilig{transform:translate(47%,62%) rotate(36deg)}
 p{font-size:calc(var(--s)*20)}
 #kopf{margin-top:calc(var(--s)*33)}
 h1{width:100%;height:calc(var(--s)*126);display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*var(--g,60));font-weight:800;line-height:.98;letter-spacing:.01em;text-transform:uppercase;hyphens:manual}
@@ -81,7 +86,7 @@ button:focus-visible{outline:3px solid var(--halo);outline-offset:3px}
 #impressum{display:block;margin:0 auto;min-height:36px;padding:0 16px;font-size:max(13px,calc(var(--s)*14));color:#9a9a9a}
 /* Beim Drui-Bier hängt auch der Heiligenschein um die Uhr schief */
 #uhr svg{transition:transform .6s cubic-bezier(.3,1.9,.5,1)}
-.drui #uhr svg{transform:rotate(-8deg)}
+.schief #uhr svg{transform:rotate(-8deg)}
 
 dialog{margin:auto;width:min(380px,calc(100vw - 28px));max-height:calc(100dvh - 28px - var(--oben) - var(--unten));overflow:auto;border:1px solid #303030;border-radius:24px;padding:26px 24px 22px;background:#101010;color:#fff;font-size:16px;line-height:1.45;user-select:text;-webkit-user-select:text}
 dialog{scrollbar-width:thin;scrollbar-color:#444 transparent}
@@ -129,7 +134,10 @@ dialog ol{padding-left:1.2em;display:grid;gap:8px}
 <div id="glas" aria-hidden="true"><div id="perlen"></div><div id="bier"><div id="schaum"></div></div></div>
 <button id="rad" type="button" aria-label="Einstellungen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.88 1.2V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-2.91-1.15l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0-1.2-2.88H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.15-2.91l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 2.88 1.2l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
 <main>
-  <img id="logo" src="logo.png" width="558" height="640" alt="Jörgen Bräu">
+  <div id="logo">
+    <img id="bart" src="bart.png" width="558" height="640" alt="Jörgen Bräu">
+    <img id="heilig" src="heiligenschein.png" width="346" height="134" alt="">
+  </div>
   <p id="kopf" class="text">Kein Bier vor vier? In</p>
   <h1 id="stadt" class="text" aria-live="polite"><span></span></h1>
   <p id="mitte" class="text">ist es schon</p>
@@ -335,6 +343,10 @@ $('schalter').onclick = () => {
   navigator.vibrate?.(ab === 3 ? [40, 60, 40] : 40);
   stelleUm(); male();
 };
+/* Der Heiligenschein rutscht erst, wenn man es sieht: nach dem Schließen der Einstellungen und kurz nach dem Start */
+const haenge = () => koerper.classList.toggle('schief', ab === 3);
+$('optionen').addEventListener('close', () => setTimeout(haenge, 150));
+setTimeout(haenge, 900);
 if (location.hash === '#impressum') auf('wer');
 
 stelleUm();
